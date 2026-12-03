@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Patterns Demo | Singleton, Factory & Observer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="pill">Day 1 • Task 2</span>
+      <h1>Alert & Notification Engine</h1>
+      <p>Demonstrating <strong>Singleton</strong>, <strong>Factory</strong>, and <strong>Observer</strong> patterns in JavaScript.</p>
+      <div id="singleton-status" class="status-banner"></div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Factory Dispatch</h2>
+        <p class="muted">Select a notification channel to instantiate a structured payload via <code>NotificationFactory</code>.</p>
+        <form id="dispatch-form">
+          <label>Channel Type
+            <select id="notif-type">
+              <option value="email">Email Notification</option>
+              <option value="sms">SMS Alert</option>
+              <option value="push">Push Notification</option>
+            </select>
+          </label>
+          <label>Message Payload
+            <input type="text" id="notif-msg" placeholder="e.g., Deployment v1.0.0 completed" required />
+          </label>
+          <button type="submit">Dispatch Event</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2. Active Observers</h2>
+        <p class="muted">Toggle which subscribers receive updates from the Singleton event bus.</p>
+        <div class="checkbox-group">
+          <label><input type="checkbox" class="sub-toggle" value="admin" checked /> Admin Console</label>
+          <label><input type="checkbox" class="sub-toggle" value="audit" checked /> Audit Logger</label>
+          <label><input type="checkbox" class="sub-toggle" value="mobile" checked /> Mobile Client</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card logs-card">
+      <h2>3. Real-Time Observer Event Feed</h2>
+      <ul id="observer-logs">
+        <li>Waiting for events... Dispatch a notification above.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="patterns.js"></script>
+</body>
+</html>
